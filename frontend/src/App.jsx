@@ -7,6 +7,7 @@ import Cars from "@/pages/admin/Cars";
 import AddCar from "@/pages/admin/AddCar";
 import AdminBookings from "@/pages/admin/AllBookings";
 import UpdateCar from "@/pages/admin/UpdateCar";
+import Maintenance from "@/pages/admin/Maintenance";
 // Customer Pages
 import Home from "@/pages/home/home";
 import CustomerDashboard from "@/pages/customer/BrowseCars";
@@ -69,6 +70,7 @@ function App() {
           <Route path="cars/new" element={<AddCar />} />
           <Route path="bookings" element={<AdminBookings />} />
           <Route path="cars/update/:id" element={<UpdateCar />} />
+          <Route path="maintenance" element={<Maintenance />} />
         </Route>
 
         {/* Auth routes */}

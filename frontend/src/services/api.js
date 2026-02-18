@@ -151,7 +151,6 @@ export const toggleCarAvailability = async (carId, isAvailable) => {
 };
 
 /* ===================== BOOKINGS ===================== */
-// Fetch all bookings
 // Fetch all bookings with optional filters
 export const getAllBookings = async (filters = {}) => {
   try {
@@ -198,3 +197,18 @@ export const updateBookingStatusById = async (bookingId, status) => {
   );
   return res.data;
 };
+
+// Get total revenue of completed bookings
+export const getCompletedRevenue = async () => {
+  const res = await axios.get(`${API_BASE_URL}/bookings/revenue`);
+  return res.data; // { totalRevenue: number }
+}
+
+export const getAllMaintenance = () =>
+  axios.get(`${API_BASE_URL}/maintenance`);
+
+export const createMaintenance = (data) =>
+  axios.post(`${API_BASE_URL}/maintenance`, data);
+
+export const deleteMaintenance = (id) =>
+  axios.delete(`${API_BASE_URL}/maintenance/${id}`);

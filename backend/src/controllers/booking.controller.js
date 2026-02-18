@@ -207,3 +207,20 @@ export const updateBookingStatus = async (req, res) => {
     return res.status(500).json({ message: "Server error" });
   }
 };
+
+// Total revenue of COMPLETED bookings only
+export const getCompletedRevenue = async (req, res) => {
+  try {
+    const result = await prisma.booking.aggregate({
+      where: { status: "COMPLETED" },
+      _sum: { totalPrice: true },
+    });
+
+    const totalRevenue = result._sum.totalPrice ?? 0;
+
+    return res.status(200).json({ totalRevenue });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ message: "Server error" });
+  }
+};

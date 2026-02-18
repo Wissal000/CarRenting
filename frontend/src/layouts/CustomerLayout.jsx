@@ -23,57 +23,89 @@ export default function CustomerLayout() {
   return (
     <div className="min-h-screen bg-[#FAF6F0] flex flex-col">
       {/* Header */}
-      <header className="sticky top-0 z-50 px-6 py-3 flex items-center justify-between">
-        {/* Left: Logo */}
-        <div className="flex items-center gap-4">
-          <img src="/logo.png" className="h-18 drop-shadow-lg w-30" alt="logo" />
-        </div>
-
-        {/* Center: Navigation */}
-        <nav className="hidden md:flex gap-4 bg-black backdrop-blur-md rounded-full px-4 py-2 shadow-lg">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const active = location.pathname === item.to;
-
-            return (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                onClick={() => setMobileMenu(false)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-300
-          ${
-            active
-              ? "bg-gradient-to-r from-yellow-600 via-yellow-300 to-yellow-600 text-white shadow-lg"
-              : "text-[#6F6154] hover:bg-[#EFE4D8] hover:text-[#5C4430]"
-          }
-        `}
-              >
-                <Icon
-                  className={`h-5 w-5 ${active ? "text-white" : "text-[#7A6B5F]"}`}
-                />
-                <span className="text-sm font-semibold">{item.name}</span>
-              </NavLink>
-            );
-          })}
-        </nav>
-
-        {/* Right: User & Mobile menu */}
-        <div className="flex items-center gap-3">
-          <div className="hidden md:flex items-center gap-2 bg-[#EFE4D8] px-3 py-1.5 rounded-full">
-            <User className="h-4 w-4 text-[#5C4430]" />
-            <span className="text-xs font-medium text-[#5C4430]">
-              {userName || "Customer"}
-            </span>
+      <header className="sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+          {/* Left: Logo */}
+          <div className="flex items-center gap-4">
+            <img
+              src="/logo.png"
+              className="h-14 w-auto rounded-lg"
+              alt="Logo"
+            />
           </div>
 
-          {/* Mobile menu button */}
-          <button
-            className="md:hidden p-2 rounded-lg text-[#7A6B5F] hover:bg-[#EFE4D8]"
-            onClick={() => setMobileMenu(true)}
-          >
-            <Menu className="h-5 w-5" />
-          </button>
+          {/* Center: Floating Navigation Bar */}
+          <div className="hidden md:flex gap-3 rounded-full shadow-lg px-3 py-2">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const active = location.pathname === item.to;
+
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setMobileMenu(false)}
+                  className={`flex items-center gap-2 px-3 py-1.5 rounded-full transition new-times-roman text-sm font-medium
+          ${
+            active
+              ? "bg-[#D4AF37] text-black shadow-md" // Active: gold bg, black text
+              : "bg-[#1F1F1F] text-[#D4AF37] hover:bg-[#2A2A2A] hover:text-[#FFD700]" // Inactive: black bg, gold text
+          }`}
+                >
+                  <Icon
+                    className={`h-5 w-5 ${active ? "text-black" : "text-[#D4AF37]"}`}
+                  />
+                  {item.name}
+                </NavLink>
+              );
+            })}
+          </div>
+
+          {/* Right: User & Mobile */}
+          <div className="flex items-center gap-3">
+            {/* User Avatar + Dropdown */}
+            <div className="relative group">
+              <div className="flex items-center gap-2 bg-[#EFE4D8] px-3 py-1.5 rounded-full cursor-pointer transition hover:shadow-md">
+                <User className="h-5 w-5 text-[#5C4430]" />
+                <span className="text-xs font-medium text-[#5C4430]">
+                  {userName || "Customer"}
+                </span>
+              </div>
+            </div>
+
+            {/* Mobile Menu */}
+            <button
+              className="md:hidden p-2 rounded-lg text-[#7A6B5F] hover:bg-[#EFE4D8]"
+              onClick={() => setMobileMenu(true)}
+            >
+              <Menu className="h-6 w-6" />
+            </button>
+          </div>
         </div>
+
+        {/* Mobile Slide-in Menu */}
+        {mobileMenu && (
+          <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-40 flex justify-end">
+            <div className="bg-white w-64 h-full p-6 shadow-xl flex flex-col gap-4">
+              <button
+                className="self-end mb-4"
+                onClick={() => setMobileMenu(false)}
+              >
+                ✕
+              </button>
+              {navItems.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setMobileMenu(false)}
+                  className="px-4 py-2 rounded-lg hover:bg-[#f5eee3] text-[#5C4430]"
+                >
+                  {item.name}
+                </NavLink>
+              ))}
+            </div>
+          </div>
+        )}
       </header>
 
       {/* Main Content */}

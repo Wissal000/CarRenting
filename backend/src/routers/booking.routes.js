@@ -19,4 +19,7 @@ router.get('/count', bookingController.getBookingsCount);
 //update booking status (admin only)
 router.patch('/:id/status', bookingController.updateBookingStatus);
 
+//get total revenue of completed bookings
+router.get('/revenue', bookingController.getCompletedRevenue);
+
 export default router;

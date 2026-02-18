@@ -17,6 +17,7 @@ export default function AdminLayout() {
     { name: "Cars", to: "/admin/cars", icon: FaCar },
     { name: "Add Car", to: "/admin/cars/new", icon: FaPlusCircle },
     { name: "Bookings", to: "/admin/bookings", icon: FaClipboardList },
+    { name: "Maintenance", to: "/admin/maintenance", icon: FaClipboardList },
   ];
 
   return (
@@ -51,7 +52,7 @@ export default function AdminLayout() {
                   navigate(tab.to);
                 }}
                 className={`
-          flex items-center gap-2 px-5 py-2 font-semibold rounded-full text-sm transition-all duration-300
+          flex items-center gap-1 px-3 py-2 font-semibold rounded-full text-sm transition-all duration-300
           ${
             isActive
               ? "bg-gradient-to-r from-[#C8A78E] to-[#A57C50] text-white shadow-lg transform scale-105"

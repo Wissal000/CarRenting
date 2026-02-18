@@ -16,6 +16,7 @@ import {
   bookCar,
   toggleFavouriteCar,
 } from "@/services/api";
+import DebouncedInput from "@/component/DebouncedInput";
 
 export default function CustomerDashboard() {
   const [cars, setCars] = useState([]);
@@ -118,60 +119,72 @@ export default function CustomerDashboard() {
           </p>
 
           {/* Filters bar */}
-          <div className="sticky top-4 z-20 mb-10">
-            <div className="flex flex-col gap-7 rounded-full border border-[#eee5da] bg-white px-6 py-3 shadow-sm md:flex-row md:items-center md:justify-between">
-              {/* Left side */}
-              <div className="flex flex-1 flex-col gap-20 md:flex-row md:items-center">
-                {/* Brand */}
-                <div className="relative w-full md:w-60">
-                  <input
-                    type="text"
-                    value={brandFilter}
-                    onChange={(e) => setBrandFilter(e.target.value)}
-                    placeholder="Brand"
-                    className="h-10 w-full rounded-full border border-[#e6ddd2] bg-[#faf8f5] px-5 text-sm text-[#5C4430]
-                    focus:outline-none focus:ring-2 focus:ring-[#c8a78e]"
-                  />
-                </div>
 
-                {/* Min price */}
-                <div className="relative w-full md:w-40">
-                  <input
-                    type="number"
-                    value={minPrice}
-                    onChange={(e) => setMinPrice(e.target.value)}
-                    placeholder="Min"
-                    className="h-10 w-full rounded-full border border-[#e6ddd2] bg-[#faf8f5] px-5 text-sm text-[#5C4430]
-                    focus:outline-none focus:ring-2 focus:ring-[#c8a78e] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none [&::-moz-appearance]:textfield"
-                  />
-                </div>
+          <div className="flex-wrap items-center gap-3 mb-6 p-4 rounded-xl shadow-inner">
+            {/* Title */}
+            <h2 className="text-lg font-semibold text-[#4f453c] mb-4">
+              Filter Cars
+            </h2>
 
-                {/* Max price */}
-                <div className="relative w-full md:w-40">
-                  <input
-                    type="number"
-                    value={maxPrice}
-                    onChange={(e) => setMaxPrice(e.target.value)}
-                    placeholder="Max"
-                    className="h-10 w-full rounded-full border border-[#e6ddd2] bg-[#faf8f5] px-5 text-sm text-[#5C4430]
-                    focus:outline-none focus:ring-2 focus:ring-[#c8a78e] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none [&::-moz-appearance]:textfield"
-                  />
-                </div>
+            {/* Grid inputs */}
+            <div className="flex items-center gap-5">
+              {/* Brand */}
+              <div className="relative">
+                <DebouncedInput
+                  type="text"
+                  value={brandFilter}
+                  onChange={setBrandFilter}
+                  placeholder="Brand (e.g. Toyota)"
+                  delay={300}
+                  className="px-4 py-2 rounded-full text-sm bg-[#FBF8F4] text-[#5C4430] border border-[#D6C4A9] placeholder:text-[#A08D7D] hover:border-[#C8A78E] transition"
+                />
               </div>
-              {(brandFilter !== "" || minPrice !== "" || maxPrice !== "") && (
+
+              {/* Min Price */}
+              <div className="relative">
+                <DebouncedInput
+                  type="number"
+                  value={minPrice}
+                  onChange={setMinPrice}
+                  placeholder="Min Price"
+                  delay={300}
+                  className="px-4 py-2 rounded-full text-sm bg-[#FBF8F4] text-[#5C4430] border border-[#D6C4A9] placeholder:text-[#A08D7D] hover:border-[#C8A78E] transition [&::-webkit-inner-spin-button]:appearance-none
+                     [&::-webkit-outer-spin-button]:appearance-none
+                     [&::-moz-appearance]:textfield"
+                />
+              </div>
+
+              {/* Max Price */}
+              <div className="relative">
+                <DebouncedInput
+                  type="number"
+                  value={maxPrice}
+                  onChange={setMaxPrice}
+                  placeholder="Max Price"
+                  delay={300}
+                  className="px-4 py-2 rounded-full text-sm bg-[#FBF8F4] text-[#5C4430] border border-[#D6C4A9] placeholder:text-[#A08D7D] hover:border-[#C8A78E] transition [&::-webkit-inner-spin-button]:appearance-none
+                     [&::-webkit-outer-spin-button]:appearance-none
+                     [&::-moz-appearance]:textfield"
+                />
+              </div>
+            </div>
+
+            {/* Clear Button */}
+            {(brandFilter || minPrice || maxPrice) && (
+              <div className="flex justify-end mt-5">
                 <button
                   onClick={() => {
                     setBrandFilter("");
                     setMinPrice("");
                     setMaxPrice("");
                   }}
-                  className="shrink-0 rounded-full border border-[#e6ddd2] px-5 py-2 text-sm font-medium text-[#6d3911]
-                 hover:bg-[#f3ede6] transition"
+                  className="px-6 py-2 rounded-xl bg-[#c8a78e] text-white text-sm font-semibold
+                     hover:bg-[#b7936c] transition-transform transform hover:scale-105"
                 >
-                  Clear
+                  Clear Filters
                 </button>
-              )}
-            </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -219,15 +232,18 @@ export default function CustomerDashboard() {
             return (
               <div
                 key={car.id}
-                className="group bg-white rounded-2xl border border-[#eee5da] overflow-hidden transition hover:shadow-md"
+                className="group relative overflow-hidden rounded-3xl
+                     border border-[#eee5da] bg-white
+                     transition-all duration-300
+                     hover:shadow-2xl hover:-translate-y-1"
               >
-                {/* Image */}
-                <div className="relative h-48 bg-[#faf6f1]">
+                {/* image */}
+                <div className="relative h-52 overflow-hidden bg-[#faf6f1]">
                   {car.imageUrl ? (
                     <img
                       src={car.imageUrl}
                       alt={`${car.brand} ${car.model}`}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
                     />
                   ) : (
                     <div className="flex h-full items-center justify-center text-gray-400">
@@ -235,12 +251,10 @@ export default function CustomerDashboard() {
                     </div>
                   )}
 
-                  {/* Price badge */}
-                  <div className="absolute left-3 bottom-3 px-3 py-1 rounded-full bg-[#c8a78e] text-white text-xs font-semibold">
-                    {car.pricePerDay} dh / day
-                  </div>
+                  {/* gradient */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/10 to-transparent" />
 
-                  {/* Favourite */}
+                  {/* fav */}
                   <button
                     onClick={async () => {
                       try {
@@ -257,7 +271,8 @@ export default function CustomerDashboard() {
                         );
                       }
                     }}
-                    className="absolute top-3 right-3 bg-white p-2 rounded-full border border-[#eee5da] hover:scale-105 transition"
+                    className="absolute right-3 top-3 rounded-full bg-white/90 p-2
+                         shadow backdrop-blur hover:scale-110 transition"
                   >
                     {isFav ? (
                       <FaHeart className="text-[#c85d5d]" />
@@ -267,10 +282,10 @@ export default function CustomerDashboard() {
                   </button>
                 </div>
 
-                {/* Content */}
-                <div className="p-4 space-y-4">
-                  <div>
-                    <h3 className="text-base font-semibold text-[#4f453c]">
+                {/* body */}
+                <div className="relative p-5">
+                  <div className="mb-4">
+                    <h3 className="text-lg font-semibold text-[#4f453c] leading-tight">
                       {car.brand} {car.model}
                     </h3>
                     <p className="text-sm text-[#8a7c6d] capitalize">
@@ -278,33 +293,65 @@ export default function CustomerDashboard() {
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2 text-xs text-[#7b6f63]">
-                    <div className="flex items-center gap-1">
+                  {/* modern feature pills */}
+                  <div className="flex flex-wrap gap-2 mb-5">
+                    <span
+                      className="flex items-center gap-1 rounded-full border border-[#eee5da]
+                               px-3 py-1 text-xs text-[#7b6f63]"
+                    >
                       <FaCalendarAlt className="text-[#c8a78e]" />
                       {car.year}
-                    </div>
+                    </span>
 
-                    <div className="flex items-center gap-1">
+                    <span
+                      className="flex items-center gap-1 rounded-full border border-[#eee5da]
+                               px-3 py-1 text-xs text-[#7b6f63]"
+                    >
                       <FaGasPump className="text-[#c8a78e]" />
                       {car.fuelType}
-                    </div>
+                    </span>
 
-                    <div className="flex items-center gap-1">
+                    <span
+                      className="flex items-center gap-1 rounded-full border border-[#eee5da]
+                               px-3 py-1 text-xs text-[#7b6f63]"
+                    >
                       <FaCogs className="text-[#c8a78e]" />
                       {car.transmission}
-                    </div>
+                    </span>
                   </div>
 
-                  <button
-                    onClick={() => {
-                      setSelectedCar(car);
-                      setShowModal(true);
-                    }}
-                    className="w-full py-2 rounded-lg border border-[#c8a78e] text-[#6b5c4d] font-medium text-sm hover:bg-[#c8a78e] hover:text-white transition"
-                  >
-                    Book now
-                  </button>
+                  {/* divider */}
+                  <div className="h-px w-full bg-[#eee5da] mb-4" />
+
+                  {/* action area */}
+                  <div className="flex items-center justify-between gap-3">
+                    <div>
+                      <p className="text-xs text-[#9a8f83]">Daily price</p>
+                      <p className="text-base font-semibold text-[#6b5c4d]">
+                        {car.pricePerDay} dh
+                      </p>
+                    </div>
+
+                    <button
+                      onClick={() => {
+                        setSelectedCar(car);
+                        setShowModal(true);
+                      }}
+                      className="relative overflow-hidden rounded-full
+                           bg-[#c8a78e] px-6 py-2 text-sm font-medium text-white
+                           transition hover:brightness-95"
+                    >
+                      Book now
+                    </button>
+                  </div>
                 </div>
+
+                {/* hover accent bar */}
+                <div
+                  className="absolute inset-x-0 bottom-0 h-1 bg-[#c8a78e]
+                       scale-x-0 group-hover:scale-x-100 origin-left
+                       transition-transform"
+                />
               </div>
             );
           })}

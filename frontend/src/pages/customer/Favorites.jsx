@@ -112,65 +112,62 @@ export default function Favorites() {
         {favouriteCars.map((car) => (
           <div
             key={car.id}
-            className="bg-[#1A1A1A] rounded-3xl shadow-lg overflow-hidden relative hover:shadow-2xl transition-shadow duration-300 group"
+            className="bg-[#1F1F1F] rounded-3xl shadow-lg overflow-hidden relative group hover:shadow-2xl transition-shadow duration-300"
           >
             {/* Car Image */}
-            <div className="h-40 w-full overflow-hidden">
+            <div className="h-48 w-full overflow-hidden rounded-t-3xl">
               {car.imageUrl ? (
                 <img
                   src={car.imageUrl}
                   alt={`${car.brand} ${car.model}`}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               ) : (
-                <div className="w-full h-full flex items-center justify-center bg-[#333333] text-[#F3E6D8] text-sm">
+                <div className="w-full h-full flex items-center justify-center bg-[#2A2A2A] text-[#FFD700] text-sm">
                   No image
                 </div>
               )}
+
+              {/* Price badge on top-left */}
+              <div className="absolute top-3 left-3 bg-[#D4AF37]/60 text-black text-sm font-semibold px-3 py-1 rounded-full shadow-md">
+                {car.pricePerDay} dh/day
+              </div>
+
+              {/* Favorite icon */}
+              <button
+                onClick={() => handleRemoveFavourite(car.id)}
+                className="absolute top-3 right-3 p-2 rounded-full bg-black/70 hover:bg-red-600 transition"
+                title="Remove from favorites"
+              >
+                <FaHeart className="text-[#FFD700] hover:text-white transition" />
+              </button>
             </div>
 
             {/* Content */}
             <div className="p-5 space-y-3">
-              <div className="flex justify-between items-start">
-                <div>
-                  <h2 className="text-[#F3E6D8] font-bold text-lg">
-                    {car.brand} {car.model}
-                  </h2>
-                  <p className="text-[#C8C2B7] text-sm">
-                    {car.category} • {car.year}
-                  </p>
-                </div>
-                {/* Remove button */}
-                <button
-                  onClick={() => handleRemoveFavourite(car.id)}
-                  className="p-2 rounded-full bg-red-600 hover:bg-red-500 transition"
-                  title="Remove from favorites"
-                >
-                  <FaHeart className="text-white" />
-                </button>
-              </div>
+              <h2 className="text-[#ba9f09] font-bold text-lg">
+                {car.brand} {car.model}
+              </h2>
+              <p className="text-[#dfa841] text-sm">
+                {car.category} • {car.year}
+              </p>
 
               {/* Specs */}
               <div className="flex justify-between text-[#C8C2B7] text-sm">
                 <span className="flex items-center gap-1">
-                  <FaGasPump className="text-[#F3E6D8]" /> {car.fuelType}
+                  <FaGasPump className="text-[#FFD700]" /> {car.fuelType}
                 </span>
                 <span className="flex items-center gap-1">
-                  <FaCogs className="text-[#F3E6D8]" /> {car.transmission}
+                  <FaCogs className="text-[#FFD700]" /> {car.transmission}
                 </span>
                 <span className="flex items-center gap-1">
-                  <FaCarSide className="text-[#F3E6D8]" /> {car.category}
+                  <FaCarSide className="text-[#FFD700]" /> {car.category}
                 </span>
-              </div>
-
-              {/* Price */}
-              <div className="text-[#F3E6D8] font-semibold text-lg">
-                {car.pricePerDay} dh/day
               </div>
             </div>
 
-            {/* Gradient overlay for hover effect */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-3xl pointer-events-none"></div>
+            {/* Gradient overlay for subtle hover */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-3xl pointer-events-none"></div>
           </div>
         ))}
       </div>

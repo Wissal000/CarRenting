@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Loader } from "lucide-react";
 import { getAllBookings, updateBookingStatusById } from "@/services/api";
+import DebouncedInput from "@/component/DebouncedInput";
 
 export default function AllBookings() {
   const [bookings, setBookings] = useState([]);
@@ -75,57 +76,56 @@ export default function AllBookings() {
       <h1 className="text-4xl font-bold text-[#FFD580]">All Bookings</h1>
 
       {/* Filters */}
-<div className="flex flex-wrap items-center gap-3 mb-6 bg-[#2a1d12]/20 p-4 rounded-xl shadow-inner">
-  {/* Status Filter */}
-  <div className="flex items-center gap-2">
-    <label className="text-sm text-[#FFD580] font-medium">Status:</label>
-    <select
-      className="px-3 py-1 rounded-full text-sm bg-[#FBF8F4] text-[#5C4430] border border-[#D6C4A9] hover:border-[#C8A78E] transition"
-      value={statusFilter}
-      onChange={(e) => setStatusFilter(e.target.value)}
-    >
-      <option value="">All</option>
-      <option value="PENDING">PENDING</option>
-      <option value="CONFIRMED">CONFIRMED</option>
-      <option value="CANCELLED">CANCELLED</option>
-      <option value="COMPLETED">COMPLETED</option>
-    </select>
-  </div>
+      <div className="flex flex-wrap items-center gap-3 mb-6 p-4 rounded-xl shadow-inner">
+        {/* Status Filter */}
+        <div className="flex items-center gap-2">
+          <label className="text-sm text-[#FFD580] font-medium">Status:</label>
+          <select
+            className="px-3 py-1 rounded-full text-sm bg-[#dfd5c9] text-[#5C4430] border border-[#D6C4A9] hover:border-[#C8A78E] transition"
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+          >
+            <option value="">All</option>
+            <option value="PENDING">PENDING</option>
+            <option value="CONFIRMED">CONFIRMED</option>
+            <option value="CANCELLED">CANCELLED</option>
+            <option value="COMPLETED">COMPLETED</option>
+          </select>
+        </div>
 
-  {/* Brand Filter */}
-  <div className="flex items-center gap-2">
-    <label className="text-sm text-[#FFD580] font-medium">Brand:</label>
-    <input
-      type="text"
-      placeholder="e.g. Toyota"
-      className="px-3 py-1 rounded-full text-sm bg-[#FBF8F4] text-[#5C4430] border border-[#D6C4A9] placeholder:text-[#A08D7D] hover:border-[#C8A78E] transition"
-      value={brandFilter}
-      onChange={(e) => setBrandFilter(e.target.value)}
-    />
-  </div>
+        {/* Brand Filter */}
+        <div className="flex items-center gap-2">
+          <label className="text-sm text-[#FFD580] font-medium">Brand:</label>
+          <DebouncedInput
+            placeholder="e.g. Toyota"
+            className="px-3 py-1 rounded-full text-sm bg-[#FBF8F4] text-[#5C4430] border border-[#D6C4A9] placeholder:text-[#A08D7D] hover:border-[#C8A78E] transition"
+            value={brandFilter}
+            onChange={setBrandFilter} // called only after user stops typing
+            delay={400} // 400ms debounce
+          />
+        </div>
 
-  {/* Apply Button */}
-  <button
-    className="ml-auto px-4 py-1 rounded-full bg-[#C8A78E] text-[#5C4430] font-medium hover:bg-[#D7BFAE] transition shadow-sm"
-    onClick={fetchBookings}
-  >
-    Apply
-  </button>
+        {/* Apply Button */}
+        <button
+          className="ml-auto px-4 py-1 rounded-full bg-[#C8A78E] text-[#5C4430] font-medium hover:bg-[#D7BFAE] transition shadow-sm"
+          onClick={fetchBookings}
+        >
+          Apply
+        </button>
 
-  {/* Reset Button */}
-  <button
-    className="px-4 py-1 rounded-full bg-[#B7713C] text-white font-medium hover:bg-[#D65B3A] transition shadow-sm"
-    onClick={() => {
-      setStatusFilter("");
-      setBrandFilter("");
-      setStartDateFilter("");
-      setEndDateFilter("");
-    }}
-  >
-    Reset
-  </button>
-</div>
-
+        {/* Reset Button */}
+        <button
+          className="px-4 py-1 rounded-full bg-[#B7713C] text-white font-medium hover:bg-[#D65B3A] transition shadow-sm"
+          onClick={() => {
+            setStatusFilter("");
+            setBrandFilter("");
+            setStartDateFilter("");
+            setEndDateFilter("");
+          }}
+        >
+          Reset
+        </button>
+      </div>
 
       {loading && (
         <div className="flex items-center gap-2 text-gray-300">
@@ -143,7 +143,7 @@ export default function AllBookings() {
       {!loading && bookings.length > 0 && (
         <div className="overflow-x-auto rounded-xl shadow-md bg-[#2a1d12]/40 p-4">
           <table className="min-w-full divide-y divide-[#D6C4A9]/30">
-            <thead className="bg-[#C8A78E]/20 text-[#2a1d12]">
+            <thead className="bg-[#C8A78E]/20 text-[#ede8e4]">
               <tr>
                 <th className="px-4 py-2 text-left text-sm font-medium">Car</th>
                 <th className="px-4 py-2 text-left text-sm font-medium">

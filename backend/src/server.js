@@ -5,6 +5,7 @@ import carRoutes from '../src/routers/car.routes.js';
 import bookingRoutes from '../src/routers/booking.routes.js';
 import authRoutes from '../src/routers/auth.routes.js';
 import favRoutes from '../src/routers/fav.routes.js';
+import maintenanceRoutes from '../src/routers/maintenance.routes.js';
 
 const app = express();
 
@@ -23,6 +24,9 @@ app.use('/api/bookings', bookingRoutes);
 
 //import fav routes
 app.use('/api/favorites', favRoutes);
+
+//import maintenance routes
+app.use('/api/maintenance', maintenanceRoutes);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
