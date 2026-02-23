@@ -1,6 +1,8 @@
 import express from 'express';
 import cors from 'cors';
+import cookieParser from 'cookie-parser';
 import dotenv from 'dotenv';
+dotenv.config();
 import carRoutes from '../src/routers/car.routes.js';
 import bookingRoutes from '../src/routers/booking.routes.js';
 import authRoutes from '../src/routers/auth.routes.js';
@@ -9,10 +11,15 @@ import maintenanceRoutes from '../src/routers/maintenance.routes.js';
 
 const app = express();
 
-app.use(cors());
+app.use(
+  cors({
+    origin: "http://localhost:5173", // your frontend URL
+    credentials: true,
+  })
+);
 app.use(express.json());
+app.use(cookieParser());
 
-dotenv.config();
 // Import car routes
 app.use('/api/cars',carRoutes);
 

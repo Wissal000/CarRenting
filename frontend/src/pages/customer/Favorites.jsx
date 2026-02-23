@@ -12,10 +12,7 @@ export default function Favorites() {
   useEffect(() => {
     const fetchFavouriteCars = async () => {
       try {
-        const token = localStorage.getItem("token");
-        if (!token) return toast.error("Login to see your favourites");
-
-        const data = await getFavouriteCars(token);
+        const data = await getFavouriteCars();
         setFavouriteCars(data);
       } catch (err) {
         console.error(err);

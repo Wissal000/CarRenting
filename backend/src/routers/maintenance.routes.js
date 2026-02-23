@@ -9,5 +9,7 @@ router.post("/", maintenanceController.createMaintenance);
 router.get("/", maintenanceController.getAllMaintenance);
 //delete a maintenance record
 router.delete("/:id", maintenanceController.deleteMaintenance);
+//update a maintenance record
+router.put("/:id", maintenanceController.updateMaintenance);
 
 export default router;

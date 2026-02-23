@@ -1,29 +1,51 @@
 import axios from "axios";
 
+/* ======================================================
+   Axios base instance (http-only cookies enabled)
+====================================================== */
+
 const API_BASE_URL = "http://localhost:8000/api";
 
-const getAuthHeaders = () => {
-  const token = localStorage.getItem("token");
-  return token ? { Authorization: `Bearer ${token}` } : {};
-};
+export const API = axios.create({
+  baseURL: API_BASE_URL,
+  withCredentials: true, // IMPORTANT for http-only cookies
+});
 
-/* ===================== AUTHENTICATION ===================== */
-// Auth APIs
+// ✅ add this ONLY ONCE here
+API.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      // token expired / not authenticated
+      window.location.href = "/auth";
+    }
+
+    return Promise.reject(error);
+  }
+);
+
+/* ======================================================
+   AUTH
+====================================================== */
+
 export const loginUser = async ({ identifier, password }) => {
-  const res = await axios.post(`${API_BASE_URL}/auth/login`, {
+  const { data } = await API.post("/auth/login", {
     identifier,
     password,
   });
-  return res.data; // { token, username, ... }
+
+  return data;
 };
 
 export const registerUser = async (formData) => {
-  const res = await axios.post(`${API_BASE_URL}/auth/register`, formData);
-  return res.data;
+  const { data } = await API.post("/auth/register", formData);
+  return data;
 };
 
-/* ===================== CARS ===================== */
-// Create a new car
+/* ======================================================
+   CARS
+====================================================== */
+
 export const createCar = (formData) => {
   return axios.post(`${API_BASE_URL}/cars`, formData, {
     headers: {
@@ -31,7 +53,17 @@ export const createCar = (formData) => {
     },
   });
 };
-// Delete a car
+
+export const updateCar = async (id, formData) => {
+  const res = await axios.put(`${API_BASE_URL}/cars/${id}`, formData, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
+  });
+
+  return res.data;
+};
+
 export const deleteCar = async (id) => {
   try {
     await axios.delete(`${API_BASE_URL}/cars/${id}`);
@@ -41,31 +73,22 @@ export const deleteCar = async (id) => {
     throw err;
   }
 };
-// Update a car
-export const updateCar = async (id, formData) => {
-  const res = await axios.put(`${API_BASE_URL}/cars/${id}`, formData, {
-    headers: { "Content-Type": "multipart/form-data" },
-  });
-  return res.data;
-};
-// Fetch all cars
+
 export const getAllCars = async () => {
   try {
     const res = await axios.get(`${API_BASE_URL}/cars`);
-    return res.data; // return the car array
+    return res.data;
   } catch (err) {
     console.error("Failed to fetch cars:", err);
     throw err;
   }
 };
 
-// Get car by ID
 export const getCarById = async (id) => {
-  const res = await axios.get(`${API_BASE_URL}/cars/${id}`);
+  const res = await API.get(`/cars/${id}`);
   return res.data;
 };
 
-// Fetch available cars (with filters)
 export const getAvailableCars = async (brand, minPrice, maxPrice) => {
   const res = await axios.get(`${API_BASE_URL}/cars/available`, {
     params: {
@@ -78,80 +101,60 @@ export const getAvailableCars = async (brand, minPrice, maxPrice) => {
   return res.data;
 };
 
-// Fetch favourite cars
-export const getFavouriteCars = async (token) => {
-  if (!token) throw new Error("No token provided");
-
-  const res = await axios.get(`${API_BASE_URL}/favorites`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
-
-  return res.data; // return the array of favourite cars
-};
-// Toggle favourite status of a car
-export const toggleFavouriteCar = async (carId, isFavourite) => {
-  const token = localStorage.getItem("token");
-  if (!token) throw new Error("Not authenticated");
-
-  const res = await axios.post(
-    `${API_BASE_URL}/favorites/${carId}`,
-    { favourite: !isFavourite },
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    },
-  );
-
-  return res.data;
-};
-// Remove a car from favourites
-export const removeFavouriteCar = async (carId, token) => {
-  if (!token) throw new Error("No token provided");
-
-  await axios.delete(`${API_BASE_URL}/favorites/${carId}`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
-
-  return true; // optional, just to confirm success
-};
-
-// Fetch favourite cars
-export const getUserFavorites = async () => {
-  const res = await axios.get(`${API_BASE_URL}/favorites`, {
-    headers: getAuthHeaders(),
-  });
-  return res.data.map((c) => c.id); // only return IDs
-};
-
-const API = axios.create({
-  baseURL: "http://localhost:8000/api",
-});
-
-/* -------- dashboard counters -------- */
-
-export const getCarsCount = () => API.get("/cars/count");
-
-export const getBookingsCount = () => API.get("/bookings/count");
-
-export const getUsersCount = () => API.get("/auth/count");
-
-export default API;
-
 export const toggleCarAvailability = async (carId, isAvailable) => {
   try {
-    const res = await axios.patch(`${API_BASE_URL}/cars/status/${carId}`, {
+    const res = await API.patch(`/cars/status/${carId}`, {
       isAvailable: !isAvailable,
     });
-    return res.data; // optional: return updated car if API sends it
+
+    return res.data;
   } catch (err) {
     console.error("Failed to toggle car availability:", err);
     throw err;
   }
 };
 
-/* ===================== BOOKINGS ===================== */
-// Fetch all bookings with optional filters
+/* ======================================================
+   FAVORITES
+====================================================== */
+
+export const getFavouriteCars = async () => {
+  const res = await API.get(`/favorites`);
+  return res.data;
+};
+
+export const getUserFavorites = async () => {
+  const res = await API.get(`/favorites`, { withCredentials: true });
+  return res.data.map((c) => c.id);
+};
+
+export const toggleFavouriteCar = async (carId, isFavourite) => {
+  const res = await API.post(`/favorites/${carId}`, {
+    favourite: !isFavourite,
+  }, { withCredentials: true });
+
+  return res.data;
+};
+
+export const removeFavouriteCar = async (carId) => {
+  await API.delete(`/favorites/${carId}`, { withCredentials: true });
+  return true;
+};
+
+/* ======================================================
+   DASHBOARD COUNTERS
+====================================================== */
+
+export const getCarsCount = () => axios.get(`${API_BASE_URL}/cars/count`);
+
+export const getBookingsCount = () => axios.get(`${API_BASE_URL}/bookings/count`);
+
+export const getUsersCount = () => axios.get(`${API_BASE_URL}/auth/count`);
+
+/* ======================================================
+   BOOKINGS
+====================================================== */
+
 export const getAllBookings = async (filters = {}) => {
   try {
     // Build query params
@@ -173,42 +176,53 @@ export const getAllBookings = async (filters = {}) => {
 };
 
 export const getMyBookings = async () => {
-  const token = localStorage.getItem("token");
-  const res = await axios.get(`${API_BASE_URL}/bookings/me`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
+  const res = await API.get(`/bookings/me`);
   return res.data;
 };
 
 // Book a car
 export const bookCar = async (carId, bookingData) => {
-  const res = await axios.post(
-    `${API_BASE_URL}/bookings`,
-    { ...bookingData, carId },
-    { headers: getAuthHeaders() },
-  );
-  return res.data;
-};
-// Update booking status (admin only)
-export const updateBookingStatusById = async (bookingId, status) => {
-  const res = await axios.patch(
-    `${API_BASE_URL}/bookings/${bookingId}/status`,
-    { status },
-  );
+  const res = await API.post(`/bookings`, {
+    ...bookingData,
+    carId,
+  });
+
   return res.data;
 };
 
-// Get total revenue of completed bookings
+export const updateBookingStatusById = async (bookingId, status) => {
+  const res = await axios.patch(`${API_BASE_URL}/bookings/${bookingId}/status`, {
+    status,
+  });
+
+  return res.data;
+};
+
 export const getCompletedRevenue = async () => {
   const res = await axios.get(`${API_BASE_URL}/bookings/revenue`);
-  return res.data; // { totalRevenue: number }
-}
+  return res.data;
+};
 
-export const getAllMaintenance = () =>
-  axios.get(`${API_BASE_URL}/maintenance`);
+/* ======================================================
+   MAINTENANCE
+====================================================== */
 
-export const createMaintenance = (data) =>
-  axios.post(`${API_BASE_URL}/maintenance`, data);
+export const getAllMaintenance = async () => {
+  const res = await axios.get(`${API_BASE_URL}/maintenance`);
+  return res.data;
+};
 
-export const deleteMaintenance = (id) =>
-  axios.delete(`${API_BASE_URL}/maintenance/${id}`);
+export const createMaintenance = async (data) => {
+  const res = await axios.post(`${API_BASE_URL}/maintenance`, data);
+  return res.data;
+};
+
+export const updateMaintenance = async (id, data) => {
+  const res = await axios.put(`${API_BASE_URL}/maintenance/${id}`, data);
+  return res.data;
+};
+
+export const deleteMaintenance = async (id) => {
+  await axios.delete(`${API_BASE_URL}/maintenance/${id}`);
+  return true;
+};

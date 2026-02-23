@@ -14,6 +14,11 @@ export const createCar = async (req, res) => {
       category,
       fuelType,
       transmission,
+      plateNumber,
+      color,
+      seats,
+      mileage,
+      airConditioning,
     } = req.body;
 
     if (
@@ -53,7 +58,15 @@ export const createCar = async (req, res) => {
         category,
         fuelType,
         transmission,
-        imageUrl, 
+        imageUrl,
+        plateNumber: plateNumber || null,
+        color: color || null,
+        seats: seats ? Number(seats) : null,
+        mileage: mileage ? Number(mileage) : null,
+        airConditioning:
+          airConditioning === undefined
+            ? undefined
+            : airConditioning === "true" || airConditioning === true,
       },
     });
 
@@ -108,7 +121,6 @@ export const deleteCar = async (req, res) => {
     res.status(500).json({ error: "Failed to delete car" });
   }
 };
-
 
 export const updateCarStatus = async (req, res) => {
   try {
@@ -170,8 +182,7 @@ export const getAvailableCars = async (req, res) => {
   }
 };
 
-
-// Get total count of cars 
+// Get total count of cars
 export const getCarsCount = async (req, res) => {
   try {
     const count = await prisma.car.count();
@@ -182,7 +193,6 @@ export const getCarsCount = async (req, res) => {
     return res.status(500).json({ message: "Server error" });
   }
 };
-
 
 // update car info
 export const updateCar = async (req, res) => {
@@ -197,6 +207,11 @@ export const updateCar = async (req, res) => {
       category,
       fuelType,
       transmission,
+      airConditioning,
+      plateNumber,
+      color,
+      seats,
+      mileage, 
     } = req.body;
 
     const car = await prisma.car.findUnique({
@@ -238,6 +253,14 @@ export const updateCar = async (req, res) => {
         fuelType,
         transmission,
         imageUrl,
+        plateNumber: plateNumber || null,
+        color: color || null,
+        seats: seats ? Number(seats) : null,
+        mileage: mileage ? Number(mileage) : null,
+        airConditioning:
+          airConditioning === undefined
+            ? undefined
+            : airConditioning === "true" || airConditioning === true,
       },
     });
 
@@ -270,4 +293,3 @@ export const getCarById = async (req, res) => {
     return res.status(500).json({ error: "Failed to fetch car" });
   }
 };
-

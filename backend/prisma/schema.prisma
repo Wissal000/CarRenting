@@ -20,9 +20,16 @@ model Car {
   transmission Transmission
   imageUrl     String?
   isAvailable  Boolean     @default(true)
+  plateNumber  String?     @unique
+  color        String?
+  seats        Int?
+  mileage      Int?
+  airConditioning Boolean? @default(true)
+  
   bookings     Booking[]   // one-to-many with bookings
   favoritedBy  User[]      @relation("UserFavorites")
   maintenances Maintenance[]
+
   createdAt    DateTime    @default(now())
   updatedAt    DateTime    @updatedAt
   deletedAt    DateTime?
@@ -51,7 +58,7 @@ model Booking {
   email       String
   phone       String
   address     String
-  licenseNo   String
+  licenseNo   String       @unique
   startDate   DateTime
   endDate     DateTime
   totalPrice  Float

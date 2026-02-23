@@ -33,19 +33,19 @@ export default function BookingModal({
   if (!showModal || !selectedCar) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
-      <div className="w-[640px] max-w-full rounded-2xl bg-[#FBF8F4] border border-[#E6DCCF] shadow-xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 px-4">
+      <div className="w-[640px] max-w-full rounded-2xl bg-[#FCF7F0] border border-[#E1D8CC] shadow-xl overflow-hidden">
         {/* Top progress */}
         <div className="px-6 pt-5">
-          <div className="flex items-center justify-between text-xs text-[#8a7c6d] mb-2">
+          <div className="flex items-center justify-between text-xs text-[#291a0a] mb-2">
             <span>Customer</span>
             <span>Dates</span>
             <span>Confirm</span>
           </div>
 
-          <div className="h-1.5 rounded-full bg-[#efe6da] overflow-hidden">
+          <div className="h-1.5 rounded-full bg-[#EDE3D8] overflow-hidden">
             <div
-              className="h-full bg-[#c8a78e] transition-all"
+              className="h-full bg-[#D4AF37] transition-all"
               style={{
                 width: step === 1 ? "33%" : step === 2 ? "66%" : "100%",
               }}
@@ -56,15 +56,15 @@ export default function BookingModal({
         {/* Header */}
         <div className="px-6 pt-4 pb-3 flex items-center justify-between">
           <div>
-            <p className="text-xs text-[#9b8d7f]">Booking</p>
-            <h2 className="text-sm font-semibold text-[#4f453c]">
+            <p className="text-xs text-[#39240b]">Booking</p>
+            <h2 className="text-sm font-semibold text-[#4F453C]">
               {selectedCar.brand} {selectedCar.model}
             </h2>
           </div>
 
           <button
             onClick={() => setShowModal(false)}
-            className="text-[#6b5c4d] hover:text-black"
+            className="text-[#6B5C4D] hover:text-[#4F453C] font-bold"
           >
             ✕
           </button>
@@ -75,7 +75,7 @@ export default function BookingModal({
           {/* STEP 1 */}
           {step === 1 && (
             <div className="space-y-4">
-              <p className="text-sm font-semibold text-[#4f453c]">
+              <p className="text-sm font-semibold text-[#4F453C]">
                 Your information
               </p>
 
@@ -85,7 +85,7 @@ export default function BookingModal({
                 placeholder="Full name"
                 value={formData.fullName}
                 onChange={handleChange}
-                className="w-full rounded-lg border border-[#e3d7c8] px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-[#c8a78e] outline-none"
+                className="w-full rounded-lg border border-[#DDD1C1] px-3 py-2 text-sm bg-white focus:ring-2 text-[#21180d] focus:ring-[#D4AF37] outline-none placeholder-[#B7A893]"
               />
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -95,7 +95,7 @@ export default function BookingModal({
                   placeholder="Email"
                   value={formData.email}
                   onChange={handleChange}
-                  className="rounded-lg border border-[#e3d7c8] px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-[#c8a78e] outline-none"
+                  className="rounded-lg border border-[#DDD1C1] px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-[#D4AF37] outline-none placeholder-[#B7A893]"
                 />
 
                 <input
@@ -105,7 +105,7 @@ export default function BookingModal({
                   value={formData.phone}
                   onChange={handleChange}
                   maxLength={10}
-                  className="rounded-lg border border-[#e3d7c8] px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-[#c8a78e] outline-none"
+                  className="rounded-lg border border-[#DDD1C1] px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-[#D4AF37] outline-none placeholder-[#B7A893]"
                 />
               </div>
 
@@ -115,7 +115,7 @@ export default function BookingModal({
                 placeholder="Address"
                 value={formData.address}
                 onChange={handleChange}
-                className="w-full rounded-lg border border-[#e3d7c8] px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-[#c8a78e] outline-none"
+                className="w-full rounded-lg border border-[#DDD1C1] px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-[#D4AF37] outline-none placeholder-[#B7A893]"
               />
 
               <input
@@ -124,41 +124,46 @@ export default function BookingModal({
                 placeholder="Driving license number"
                 value={formData.licenseNo}
                 onChange={handleChange}
-                className="w-full rounded-lg border border-[#e3d7c8] px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-[#c8a78e] outline-none"
+                className="w-full rounded-lg border border-[#DDD1C1] px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-[#D4AF37] outline-none placeholder-[#B7A893]"
               />
             </div>
           )}
 
           {/* STEP 2 */}
           {step === 2 && (
-            <div className="space-y-5">
-              <p className="text-sm font-semibold text-[#4f453c]">
+            <div className="space-y-6">
+              <p className="text-sm font-semibold text-[#4F453C]">
                 Choose rental dates
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="border border-[#e3d7c8] rounded-lg px-3 py-2 bg-white">
-                  <p className="text-xs text-[#8a7c6d] mb-1">Pick-up</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                {/* Pick-up */}
+                <div className="border border-[#DDD1C1] rounded-xl px-4 py-3 bg-white shadow-sm hover:shadow-md transition">
+                  <p className="text-xs text-[#9C8F81] mb-2 font-medium">
+                    Pick-up
+                  </p>
 
                   <Popover>
                     <PopoverTrigger asChild>
                       <Button
                         variant="outline"
-                        className="w-full justify-between border-none px-0 text-left text-sm font-normal text-[#4f453c] hover:bg-transparent"
+                        className="w-full justify-between border-none px-0 text-left text-sm font-normal text-[#4F453C] hover:bg-transparent placeholder-[#B7A893]"
                       >
                         {startDate ? (
                           format(startDate, "PPP")
                         ) : (
-                          <span className="text-[#b1a395]">Select date</span>
+                          <span className="text-[#B7A893]">Select date</span>
                         )}
                       </Button>
                     </PopoverTrigger>
 
-                    <PopoverContent className="p-0 rounded-xl border border-gray-200">
+                    <PopoverContent className="p-2 rounded-xl border border-[#DDD1C1] shadow-lg bg-white">
                       <Calendar
                         mode="single"
                         selected={startDate}
-                        disabled={(date) => date < new Date().setHours(0, 0, 0, 0)} // disable past dates
+                        disabled={(date) =>
+                          date < new Date().setHours(0, 0, 0, 0)
+                        }
                         onSelect={(date) => {
                           setStartDate(date);
                           if (!date) return;
@@ -175,29 +180,33 @@ export default function BookingModal({
                   </Popover>
                 </div>
 
-                <div className="border border-[#e3d7c8] rounded-lg px-3 py-2 bg-white">
-                  <p className="text-xs text-[#8a7c6d] mb-1">Return</p>
+                {/* Return */}
+                <div className="border border-[#DDD1C1] rounded-xl px-4 py-3 bg-white shadow-sm hover:shadow-md transition">
+                  <p className="text-xs text-[#9C8F81] mb-2 font-medium">
+                    Return
+                  </p>
 
                   <Popover>
                     <PopoverTrigger asChild>
                       <Button
                         variant="outline"
-                        className="w-full justify-between border-none px-0 text-left text-sm font-normal text-[#4f453c] hover:bg-transparent"
+                        className="w-full justify-between border-none px-0 text-left text-sm font-normal text-[#4F453C] hover:bg-transparent placeholder-[#B7A893]"
                       >
                         {endDate ? (
                           format(endDate, "PPP")
                         ) : (
-                          <span className="text-[#b1a395]">Select date</span>
+                          <span className="text-[#B7A893]">Select date</span>
                         )}
                       </Button>
                     </PopoverTrigger>
 
-                    <PopoverContent className="p-0 rounded-xl border border-gray-200">
+                    <PopoverContent className="p-2 rounded-xl border border-[#DDD1C1] shadow-lg bg-white">
                       <Calendar
                         mode="single"
                         selected={endDate}
                         disabled={(date) =>
-                          startDate ? date < startDate : false
+                          date < new Date().setHours(0, 0, 0, 0) ||
+                          (startDate && date < startDate)
                         }
                         onSelect={(date) => {
                           setEndDate(date);
@@ -220,34 +229,34 @@ export default function BookingModal({
 
           {/* STEP 3 */}
           {step === 3 && (
-            <div className="space-y-4 text-sm text-[#6b5c4d]">
-              <p className="text-sm font-semibold text-[#4f453c]">
+            <div className="space-y-4 text-sm text-[#6B5C4D]">
+              <p className="text-sm font-bold text-[#4F453C]">
                 Review your booking
               </p>
 
               <div className="space-y-2">
                 <div>
-                  <span className="font-medium text-[#99561e]">Name:</span>{" "}
+                  <span className="font-medium text-[#332313]">Name:</span>{" "}
                   {formData.fullName || "-"}
                 </div>
                 <div>
-                  <span className="font-medium text-[#99561e]">Email:</span>{" "}
+                  <span className="font-medium text-[#332313]">Email:</span>{" "}
                   {formData.email || "-"}
                 </div>
                 <div>
-                  <span className="font-medium text-[#99561e]">Phone:</span>{" "}
+                  <span className="font-medium text-[#332313]">Phone:</span>{" "}
                   {formData.phone || "-"}
                 </div>
                 <div>
-                  <span className="font-medium text-[#99561e]">Car:</span> {selectedCar.brand}{" "}
-                  {selectedCar.model}
+                  <span className="font-medium text-[#332313]">Car:</span>{" "}
+                  {selectedCar.brand} {selectedCar.model}
                 </div>
                 <div>
-                  <span className="font-medium text-[#99561e]">From:</span>{" "}
+                  <span className="font-medium text-[#332313]">From:</span>{" "}
                   {startDate ? format(startDate, "PPP") : "-"}
                 </div>
                 <div>
-                  <span className="font-medium text-[#99561e]">To:</span>{" "}
+                  <span className="font-medium text-[#332313]">To:</span>{" "}
                   {endDate ? format(endDate, "PPP") : "-"}
                 </div>
               </div>
@@ -256,12 +265,12 @@ export default function BookingModal({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-[#E6DCCF] bg-white flex items-center justify-between gap-3">
+        <div className="px-6 py-4 border-t border-[#E1D8CC] bg-white flex items-center justify-between gap-3">
           <button
             onClick={() =>
               step === 1 ? setShowModal(false) : setStep(step - 1)
             }
-            className="px-4 py-2 rounded-lg border border-[#d8cbbb] text-sm text-[#6b5c4d] hover:bg-[#f4ede4]"
+            className="px-4 py-2 rounded-lg border border-[#2f271c] text-sm text-[#6B5C4D] hover:bg-[#F4ECE1]"
           >
             {step === 1 ? "Cancel" : "Back"}
           </button>
@@ -269,14 +278,14 @@ export default function BookingModal({
           {step < 3 ? (
             <button
               onClick={() => setStep(step + 1)}
-              className="px-5 py-2 rounded-lg bg-[#c8a78e] text-white text-sm font-semibold hover:bg-[#bfa187] transition"
+              className="px-5 py-2 rounded-lg bg-[#D4AF37] text-white text-sm font-semibold hover:bg-[#C89E34] transition border border-[#2f271c]"
             >
               Continue
             </button>
           ) : (
             <button
               onClick={handleBooking}
-              className="px-6 py-2 rounded-lg bg-[#c8a78e] text-white text-sm font-semibold hover:bg-[#bfa187] transition"
+              className="px-6 py-2 rounded-lg bg-[#D4AF37] text-white text-sm font-semibold hover:bg-[#C89E34] transition"
             >
               Confirm booking
             </button>

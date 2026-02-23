@@ -89,3 +89,50 @@ export const deleteMaintenance = async (req, res) => {
     return res.status(500).json({ message: "Server error" });
   }
 };
+
+// Update maintenance record (admin)
+export const updateMaintenance = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { carId, title, note, cost, date } = req.body;
+
+    // Check maintenance exists
+    const existing = await prisma.maintenance.findUnique({
+      where: { id },
+    });
+
+    if (!existing) {
+      return res.status(404).json({ message: "Maintenance record not found" });
+    }
+
+    // If carId is being updated → check car exists
+    if (carId) {
+      const car = await prisma.car.findUnique({
+        where: { id: carId },
+      });
+
+      if (!car) {
+        return res.status(404).json({ message: "Car not found" });
+      }
+    }
+
+    const updated = await prisma.maintenance.update({
+      where: { id },
+      data: {
+        carId: carId ?? existing.carId,
+        title: title ?? existing.title,
+        note: note ?? existing.note,
+        cost: cost === undefined ? existing.cost : cost,
+        date: date ? new Date(date) : existing.date,
+      },
+      include: {
+        car: true,
+      },
+    });
+
+    return res.status(200).json(updated);
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ message: "Server error" });
+  }
+};

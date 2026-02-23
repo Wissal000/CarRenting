@@ -6,7 +6,12 @@ import {
   FaCogs,
   FaHeart,
   FaRegHeart,
+  FaUserFriends,
+  FaTachometerAlt,
 } from "react-icons/fa";
+import { TbAirConditioning } from "react-icons/tb";
+import { MdOutlineColorLens } from "react-icons/md";
+
 import { toast } from "react-hot-toast";
 
 import BookingModal from "@/component/customer/bookingModel";
@@ -122,7 +127,7 @@ export default function CustomerDashboard() {
 
           <div className="flex-wrap items-center gap-3 mb-6 p-4 rounded-xl shadow-inner">
             {/* Title */}
-            <h2 className="text-lg font-semibold text-[#4f453c] mb-4">
+            <h2 className="text-lg font-semibold text-[#95551d] mb-4">
               Filter Cars
             </h2>
 
@@ -136,7 +141,7 @@ export default function CustomerDashboard() {
                   onChange={setBrandFilter}
                   placeholder="Brand (e.g. Toyota)"
                   delay={300}
-                  className="px-4 py-2 rounded-full text-sm bg-[#FBF8F4] text-[#5C4430] border border-[#D6C4A9] placeholder:text-[#A08D7D] hover:border-[#C8A78E] transition"
+                  className="px-4 py-2 rounded-full text-sm bg-[#FBF8F4] text-[#5C4430] border border-[#D6C4A9] placeholder:text-[#825128] hover:border-[#C8A78E] transition"
                 />
               </div>
 
@@ -148,7 +153,7 @@ export default function CustomerDashboard() {
                   onChange={setMinPrice}
                   placeholder="Min Price"
                   delay={300}
-                  className="px-4 py-2 rounded-full text-sm bg-[#FBF8F4] text-[#5C4430] border border-[#D6C4A9] placeholder:text-[#A08D7D] hover:border-[#C8A78E] transition [&::-webkit-inner-spin-button]:appearance-none
+                  className="px-4 py-2 rounded-full text-sm bg-[#FBF8F4] text-[#5C4430] border border-[#D6C4A9] placeholder:text-[#825128] hover:border-[#C8A78E] transition [&::-webkit-inner-spin-button]:appearance-none
                      [&::-webkit-outer-spin-button]:appearance-none
                      [&::-moz-appearance]:textfield"
                 />
@@ -162,7 +167,7 @@ export default function CustomerDashboard() {
                   onChange={setMaxPrice}
                   placeholder="Max Price"
                   delay={300}
-                  className="px-4 py-2 rounded-full text-sm bg-[#FBF8F4] text-[#5C4430] border border-[#D6C4A9] placeholder:text-[#A08D7D] hover:border-[#C8A78E] transition [&::-webkit-inner-spin-button]:appearance-none
+                  className="px-4 py-2 rounded-full text-sm bg-[#FBF8F4] text-[#5C4430] border border-[#D6C4A9] placeholder:text-[#825128] hover:border-[#C8A78E] transition [&::-webkit-inner-spin-button]:appearance-none
                      [&::-webkit-outer-spin-button]:appearance-none
                      [&::-moz-appearance]:textfield"
                 />
@@ -194,20 +199,20 @@ export default function CustomerDashboard() {
       {!loading && cars.length === 0 && (
         <div className="relative flex flex-col items-center justify-center min-h-[45vh] text-center">
           {/* soft background word */}
-          <div className="pointer-events-none absolute text-[110px] font-bold tracking-widest text-[#EFE6DC] select-none">
+          <div className="pointer-events-none absolute text-[90px] font-bold tracking-widest text-[#51402e] select-none">
             FLEET
           </div>
 
           <div className="relative z-10 flex flex-col items-center">
-            <div className="mb-4 text-sm uppercase tracking-[0.35em] text-[#9A8A7A]">
+            <div className="mb-4 text-sm uppercase tracking-[0.35em] text-[#aa6724]">
               Car rental
             </div>
 
-            <h2 className="text-3xl font-semibold text-[#5C4430]">
+            <h2 className="text-3xl font-semibold text-[#996236]">
               Nothing to drive right now
             </h2>
 
-            <p className="mt-2 max-w-sm text-sm text-[#7A6B5F]">
+            <p className="mt-2 max-w-sm text-sm text-[#d8833e]">
               All cars are currently reserved. As soon as one becomes available,
               it will appear here.
             </p>
@@ -215,7 +220,7 @@ export default function CustomerDashboard() {
             <div className="mt-6 flex gap-4">
               <button
                 onClick={() => window.location.reload()}
-                className="px-5 py-2 rounded-full border border-[#D7BFAE] text-sm text-[#5C4430] hover:bg-[#F3E9DF] transition"
+                className="px-5 py-2 rounded-full border border-[#af6d3e] text-sm text-[#be6c29] hover:bg-[#F3E9DF] transition"
               >
                 Refresh
               </button>
@@ -233,7 +238,7 @@ export default function CustomerDashboard() {
               <div
                 key={car.id}
                 className="group relative overflow-hidden rounded-3xl
-                     border border-[#eee5da] bg-white
+                     border border-[#eee5da] bg-[#cfccc9]
                      transition-all duration-300
                      hover:shadow-2xl hover:-translate-y-1"
               >
@@ -275,9 +280,15 @@ export default function CustomerDashboard() {
                          shadow backdrop-blur hover:scale-110 transition"
                   >
                     {isFav ? (
-                      <FaHeart className="text-[#c85d5d]" />
+                      <FaHeart
+                        className="text-[#c85d5d]"
+                        title="favorite car"
+                      />
                     ) : (
-                      <FaRegHeart className="text-[#9c8f82]" />
+                      <FaRegHeart
+                        className="text-[#9c8f82]"
+                        title="favorite car"
+                      />
                     )}
                   </button>
                 </div>
@@ -285,39 +296,75 @@ export default function CustomerDashboard() {
                 {/* body */}
                 <div className="relative p-5">
                   <div className="mb-4">
-                    <h3 className="text-lg font-semibold text-[#4f453c] leading-tight">
+                    <h3 className="text-lg font-semibold text-[#32251a] leading-tight">
                       {car.brand} {car.model}
                     </h3>
-                    <p className="text-sm text-[#8a7c6d] capitalize">
+                    <p className="text-sm text-[#73512c] capitalize">
                       {car.category}
                     </p>
                   </div>
 
-                  {/* modern feature pills */}
+                  {/* feature pills */}
                   <div className="flex flex-wrap gap-2 mb-5">
                     <span
-                      className="flex items-center gap-1 rounded-full border border-[#eee5da]
-                               px-3 py-1 text-xs text-[#7b6f63]"
+                      className="flex items-center gap-1 rounded-full border border-[#473117]
+                               px-3 py-1 text-xs text-[#2b2621]"
                     >
-                      <FaCalendarAlt className="text-[#c8a78e]" />
+                      <FaCalendarAlt className="text-[#7d451a]" />
                       {car.year}
                     </span>
 
                     <span
-                      className="flex items-center gap-1 rounded-full border border-[#eee5da]
-                               px-3 py-1 text-xs text-[#7b6f63]"
+                      className="flex items-center gap-1 rounded-full border border-[#473117]
+                               px-3 py-1 text-xs text-[#2b2621]"
                     >
-                      <FaGasPump className="text-[#c8a78e]" />
+                      <FaGasPump className="text-[#7d451a]" />
                       {car.fuelType}
                     </span>
 
                     <span
-                      className="flex items-center gap-1 rounded-full border border-[#eee5da]
-                               px-3 py-1 text-xs text-[#7b6f63]"
+                      className="flex items-center gap-1 rounded-full border border-[#473117]
+                               px-3 py-1 text-xs text-[#2b2621]"
                     >
-                      <FaCogs className="text-[#c8a78e]" />
+                      <FaCogs className="text-[#7d451a]" />
                       {car.transmission}
                     </span>
+                    {car.seats && (
+                      <span
+                        className="flex items-center gap-1 rounded-full border border-[#473117]
+                     px-3 py-1 text-xs text-[#2b2621]"
+                      >
+                        <FaUserFriends className="text-[#7d451a]" />
+                        {car.seats} seats
+                      </span>
+                    )}
+                    {car.mileage && (
+                      <span
+                        className="flex items-center gap-1 rounded-full border border-[#473117]
+                     px-3 py-1 text-xs text-[#2b2621]"
+                      >
+                        <FaTachometerAlt className="text-[#7d451a]" />
+                        {car.mileage} km
+                      </span>
+                    )}
+                    {car.airConditioning !== null &&
+                      car.airConditioning !== undefined && (
+                        <span
+                          className={`flex items-center gap-1 rounded-full border px-3 py-1 text-xs ${car.airConditioning ? "border-[#473117] text-[#2b2621]" : "border-[#473117] text-[#2b2621]"}`}
+                        >
+                          <TbAirConditioning className="text-[#7d451a]" />
+                          {car.airConditioning ? "AC" : "No AC"}
+                        </span>
+                      )}
+                    {car.color && (
+                      <span
+                        className="flex items-center gap-1 rounded-full border border-[#473117]
+                     px-3 py-1 text-xs text-[#2b2621]"
+                      >
+                        <MdOutlineColorLens className="text-[#7d451a]" />
+                        {car.color}
+                      </span>
+                    )}
                   </div>
 
                   {/* divider */}
@@ -326,8 +373,8 @@ export default function CustomerDashboard() {
                   {/* action area */}
                   <div className="flex items-center justify-between gap-3">
                     <div>
-                      <p className="text-xs text-[#9a8f83]">Daily price</p>
-                      <p className="text-base font-semibold text-[#6b5c4d]">
+                      <p className="text-xs text-[#884d0e]">Daily price</p>
+                      <p className="text-base font-semibold text-[#462b04]">
                         {car.pricePerDay} dh
                       </p>
                     </div>
@@ -338,7 +385,7 @@ export default function CustomerDashboard() {
                         setShowModal(true);
                       }}
                       className="relative overflow-hidden rounded-full
-                           bg-[#c8a78e] px-6 py-2 text-sm font-medium text-white
+                           bg-[#93740f] px-6 py-2 text-sm font-medium text-white
                            transition hover:brightness-95"
                     >
                       Book now

@@ -2,11 +2,11 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { toast } from "react-hot-toast";
 import { getCarById, updateCar } from "@/services/api";
+import { Switch } from "@/components/ui/switch";
 
 export default function UpdateCar() {
   const { id } = useParams();
   const navigate = useNavigate();
-
   const [loading, setLoading] = useState(true);
   const [form, setForm] = useState({
     brand: "",
@@ -16,6 +16,11 @@ export default function UpdateCar() {
     category: "",
     fuelType: "",
     transmission: "",
+    plateNumber: "",
+    color: "",
+    seats: "",
+    mileage: "",
+    airConditioning: true,
   });
 
   const [imagePreview, setImagePreview] = useState("");
@@ -25,7 +30,6 @@ export default function UpdateCar() {
     const fetchCar = async () => {
       try {
         const car = await getCarById(id);
-
         setForm({
           brand: car.brand || "",
           model: car.model || "",
@@ -34,8 +38,12 @@ export default function UpdateCar() {
           category: car.category || "",
           fuelType: car.fuelType || "",
           transmission: car.transmission || "",
+          plateNumber: car.plateNumber || "",
+          color: car.color || "",
+          seats: car.seats || "",
+          mileage: car.mileage || "",
+          airConditioning: car.airConditioning || false,
         });
-
         setImagePreview(car.imageUrl || "");
       } catch {
         toast.error("Failed to load car");
@@ -43,7 +51,6 @@ export default function UpdateCar() {
         setLoading(false);
       }
     };
-
     fetchCar();
   }, [id]);
 
@@ -53,24 +60,16 @@ export default function UpdateCar() {
   const handleImageChange = (e) => {
     const file = e.target.files[0];
     if (!file) return;
-
     setImageFile(file);
     setImagePreview(URL.createObjectURL(file));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     try {
       const formData = new FormData();
-
-      Object.keys(form).forEach((key) => {
-        formData.append(key, form[key]);
-      });
-
-      if (imageFile) {
-        formData.append("image", imageFile);
-      }
+      Object.keys(form).forEach((key) => formData.append(key, form[key]));
+      if (imageFile) formData.append("image", imageFile);
 
       await updateCar(id, formData);
       toast.success("Car updated successfully");
@@ -80,139 +79,176 @@ export default function UpdateCar() {
     }
   };
 
-  if (loading) return <p className="text-gray-400">Loading...</p>;
+  if (loading)
+    return (
+      <p className="text-zinc-400 text-center mt-20 text-lg animate-pulse">
+        Loading...
+      </p>
+    );
 
   return (
-    <div className="max-w-6xl mx-auto mt-10 px-4">
-      <div className="mb-8 text-center">
-        <h1 className="text-3xl font-bold text-[#FFD580]">Update Car</h1>
-      </div>
+    <div className="max-w-5xl mx-auto px-4 mt-12">
+      <h1 className="text-4xl font-extrabold text-[#FFD580] mb-10 text-center drop-shadow-lg">
+        Update Car
+      </h1>
 
-      <form
-        onSubmit={handleSubmit}
-        className="grid lg:grid-cols-5 gap-8 bg-[#3f3e3b] border border-[#D6C4A9] rounded-3xl p-8 shadow-xl"
-      >
-        {/* Image panel */}
-        <div className="lg:col-span-2">
-          <div className="rounded-2xl border border-[#A28F81] p-4 h-full flex flex-col">
-            <p className="text-[#FFD580] font-semibold mb-3">Car image</p>
-
-            <div className="flex-1 flex items-center justify-center rounded-xl border border-dashed border-[#A28F81] overflow-hidden bg-[#A28F81]/20">
-              {imagePreview ? (
-                <img
-                  src={imagePreview}
-                  alt="Car preview"
-                  className="w-full h-full object-contain"
-                />
-              ) : (
-                <span className="text-[#F5E9D4] text-sm">
-                  No image selected
-                </span>
-              )}
-            </div>
-
-            <label className="mt-4">
-              <input
-                type="file"
-                accept="image/*"
-                onChange={handleImageChange}
-                className="hidden"
+      <form onSubmit={handleSubmit} className="flex flex-col lg:flex-row gap-8">
+        {/* Image Panel */}
+        <div className="lg:w-2/5 flex flex-col gap-5">
+          <p className="text-[#C8A78E] font-semibold text-lg">Car Image</p>
+          <div className="h-64 rounded-2xl overflow-hidden border border-zinc-700 bg-zinc-800 flex items-center justify-center shadow-lg">
+            {imagePreview ? (
+              <img
+                src={imagePreview}
+                alt="Car preview"
+                className="w-full h-full object-contain transition-transform hover:scale-105"
               />
-
-              <div className="w-full py-2 text-center rounded-lg bg-[#623719] text-[#F5E9D4] hover:bg-[#bb967a] transition font-medium cursor-pointer">
-                {imagePreview ? "Change image" : "Upload image"}
-              </div>
-            </label>
+            ) : (
+              <span className="text-zinc-500">No image selected</span>
+            )}
           </div>
+          <label className="w-full">
+            <input
+              type="file"
+              accept="image/*"
+              onChange={handleImageChange}
+              className="hidden"
+            />
+            <div className="w-full py-3 text-center rounded-xl bg-[#C8A78E]/25 text-[#FFD580] hover:bg-[#C8A78E]/50 cursor-pointer font-semibold transition-all shadow-inner">
+              {imagePreview ? "Change Image" : "Upload Image"}
+            </div>
+          </label>
         </div>
 
-        {/* Form content */}
-        <div className="lg:col-span-3 space-y-8">
-          {/* General */}
-          <div>
-            <p className="text-[#FFD580] font-semibold mb-4">
-              General information
-            </p>
-
-            <div className="grid md:grid-cols-2 gap-5">
-              <ModernInput
+        {/* Form Panel */}
+        <div className="lg:w-3/5 flex flex-col gap-6">
+          {/* General Info */}
+          <SectionCard title="General Information">
+            <div className="grid md:grid-cols-2 gap-4">
+              <FloatingInput
                 label="Brand"
                 name="brand"
                 value={form.brand}
                 onChange={handleChange}
               />
-              <ModernInput
+              <FloatingInput
                 label="Model"
                 name="model"
                 value={form.model}
                 onChange={handleChange}
               />
-              <ModernInput
+              <FloatingInput
                 label="Year"
                 name="year"
-                type="number"
                 value={form.year}
+                type="number"
                 onChange={handleChange}
               />
-              <ModernInput
+              <FloatingSelect
                 label="Category"
                 name="category"
                 value={form.category}
                 onChange={handleChange}
+                options={[
+                  "SEDAN",
+                  "SUV",
+                  "COMPACT",
+                  "HATCHBACK",
+                  "COUPE",
+                  "VAN",
+                  "LUXURY",
+                ]}
               />
             </div>
-          </div>
+          </SectionCard>
 
-          {/* Specs */}
-          <div>
-            <p className="text-[#FFD580] font-semibold mb-4">Specifications</p>
-
-            <div className="grid md:grid-cols-2 gap-5">
-              <ModernInput
-                label="Fuel type"
+          {/* Specifications */}
+          <SectionCard title="Specifications">
+            <div className="grid md:grid-cols-2 gap-4">
+              <FloatingSelect
+                label="Fuel Type"
                 name="fuelType"
                 value={form.fuelType}
                 onChange={handleChange}
+                options={["DIESEL", "ESSENCE"]}
               />
-              <ModernInput
+              <FloatingSelect
                 label="Transmission"
                 name="transmission"
                 value={form.transmission}
                 onChange={handleChange}
+                options={["MANUAL", "AUTOMATIC"]}
               />
-            </div>
-          </div>
-
-          {/* Pricing */}
-          <div>
-            <p className="text-[#FFD580] font-semibold mb-4">Pricing</p>
-
-            <div className="max-w-xs">
-              <ModernInput
-                label="Price per day"
-                name="pricePerDay"
-                type="number"
-                value={form.pricePerDay}
+              <FloatingInput
+                label="Color"
+                name="color"
+                value={form.color}
                 onChange={handleChange}
               />
+              <FloatingInput
+                label="Plate Number"
+                name="plateNumber"
+                value={form.plateNumber}
+                onChange={handleChange}
+              />
+              <FloatingInput
+                label="Seats"
+                name="seats"
+                value={form.seats}
+                type="number"
+                onChange={handleChange}
+              />
+              <FloatingInput
+                label="Mileage (km)"
+                name="mileage"
+                value={form.mileage}
+                type="number"
+                onChange={handleChange}
+              />
+
+              <div className="flex items-center justify-between p-4 bg-zinc-800 rounded-2xl shadow-md col-span-2 hover:shadow-lg transition">
+                <div>
+                  <p className="text-[#FFD580] font-medium">Air Conditioning</p>
+                  <p className="text-zinc-400 text-sm">
+                    Climate control inside the car
+                  </p>
+                </div>
+                <Switch
+                  checked={form.airConditioning}
+                  onCheckedChange={(v) =>
+                    setForm({ ...form, airConditioning: v })
+                  }
+                  className="bg-[#C8A78E] data-[state=unchecked]:bg-zinc-600"
+                />
+              </div>
             </div>
-          </div>
+          </SectionCard>
+
+          {/* Pricing */}
+          <SectionCard title="Pricing" className="max-w-xs">
+            <FloatingInput
+              label="Price per Day"
+              name="pricePerDay"
+              value={form.pricePerDay}
+              onChange={handleChange}
+              type="number"
+            />
+          </SectionCard>
 
           {/* Actions */}
-          <div className="flex justify-end gap-3 pt-6 border-t border-[#A28F81]">
+          <div className="flex justify-end gap-4 mt-4">
             <button
               type="button"
               onClick={() => navigate(-1)}
-              className="px-5 py-2 rounded-lg border border-[#D6C4A9] text-[#D6C4A9] hover:bg-[#D6C4A9]/10 transition"
+              className="px-6 py-2 rounded-xl border border-zinc-600 text-zinc-400 hover:bg-zinc-700/30 transition font-semibold"
             >
               Cancel
             </button>
-
             <button
               type="submit"
-              className="px-6 py-2 rounded-lg bg-[#C8A78E] text-[#3C2F2F] hover:bg-[#BFA77C] transition font-semibold"
+              className="px-6 py-2 rounded-xl bg-[#C8A78E] hover:bg-[#BFA77C] transition font-semibold text-zinc-900 shadow-lg hover:shadow-2xl"
             >
-              Save changes
+              Save Changes
             </button>
           </div>
         </div>
@@ -221,32 +257,72 @@ export default function UpdateCar() {
   );
 }
 
-function ModernInput({ label, name, value, onChange, type = "text" }) {
+// Reusable card wrapper for sections
+function SectionCard({ title, children, className }) {
   return (
-    <div className="flex items-center gap-3 rounded-full bg-[#D6C4A9] px-2 py-1.5 shadow-sm">
-      {/* label chip */}
-      <span className="shrink-0 rounded-full bg-[#623719] px-3 py-1 text-xs font-semibold text-[#F5E9D4]">
-        {label}
-      </span>
+    <div
+      className={`backdrop-blur-sm border border-zinc-200 rounded-2xl p-5 shadow-md hover:shadow-lg transition ${className}`}
+    >
+      <p className="text-[#C8A78E] font-semibold mb-4">{title}</p>
+      {children}
+    </div>
+  );
+}
 
+function FloatingInput({ label, name, value, onChange, type = "text" }) {
+  return (
+    <div className="relative w-full">
       <input
         type={type}
         name={name}
         value={value}
         onChange={onChange}
-        className="
-          w-full
-          bg-transparent
-          text-[#3C2F2F]
-          outline-none
-          placeholder-[#A28F81]
-          text-sm
-          py-1
-          [&::-webkit-inner-spin-button]:appearance-none
-          [&::-webkit-outer-spin-button]:appearance-none
-          [&::-moz-appearance]:textfield
-        "
+        placeholder=" "
+        className="peer w-full bg-zinc-800/70 text-white rounded-xl px-4 pt-5 pb-2 outline-none focus:ring-1 focus:ring-[#C8A78E] transition shadow-inner"
       />
+      <label className="absolute left-4 top-2 text-yellow-200 text-xs transition-all peer-placeholder-shown:top-5 peer-placeholder-shown:text-zinc-500 peer-placeholder-shown:text-sm peer-focus:top-2 peer-focus:text-[#C8A78E] peer-focus:text-xs">
+        {label}
+      </label>
+    </div>
+  );
+}
+
+function FloatingSelect({ label, name, value, onChange, options }) {
+  return (
+    <div className="relative w-full">
+      <select
+        name={name}
+        value={value}
+        onChange={onChange}
+        className="
+          peer w-full bg-zinc-800/70 text-white rounded-xl px-4 pt-5 pb-2 outline-none
+          focus:ring-1 focus:ring-[#C8A78E] focus:border-[#FFD580] shadow-inner
+          appearance-none cursor-pointer hover:bg-zinc-700/80 transition
+        "
+      >
+        <option value="" disabled hidden>
+          {label}
+        </option>
+        {options.map((opt) => (
+          <option key={opt} value={opt}>
+            {opt.charAt(0) + opt.slice(1).toLowerCase()}
+          </option>
+        ))}
+      </select>
+
+      {/* Floating label */}
+      <label className="
+        absolute left-4 top-2 text-zinc-400 text-xs transition-all
+        peer-focus:top-2 peer-focus:text-[#C8A78E] peer-focus:text-xs
+        peer-valid:top-2 peer-valid:text-[#C8A78E] peer-valid:text-xs
+      ">
+        {label}
+      </label>
+
+      {/* Arrow icon */}
+      <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-zinc-400">
+        ▼
+      </div>
     </div>
   );
 }
